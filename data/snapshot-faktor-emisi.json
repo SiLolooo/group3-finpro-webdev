@@ -1,15 +1,27 @@
 {
-  "status_data": "SNAPSHOT CADANGAN - MODE LATIHAN (CUMAN DATA SIMULASI)",
-  "tanggal_snapshot": "2026-11-24",
-  "keterangan": "Faktor emisi sintetis latihan untuk simulasi kalkulator listrik rumah tangga.",
-  "data": [
+  "metadata": {
+    "title": "Snapshot Faktor Emisi Ketenagalistrikan Indonesia",
+    "note": "Sumber BACA-SAJA untuk aplikasi Jejak Karbon Listrik Rumah (Group 3 - Jalur A). Dipisahkan dari penyimpanan data CRUD."
+  },
+  "factors": [
     {
-      "id": "fe-latihan-01",
-      "nama_sistem": "Grid Listrik Simulasi (Mode Latihan)",
-      "tahun": 2026,
-      "nilai": 0.87,
-      "satuan": "kg CO2/kWh",
-      "label": "latihan"
+      "id": "latihan-087",
+      "label": "Faktor latihan (sintetis)",
+      "value": 0.87,
+      "unit": "kg CO2/kWh",
+      "year": 2026,
+      "source": "Contoh hitung dari brief proyek, bukan faktor resmi",
+      "status": "latihan"
+    },
+    {
+      "id": "esdm-2022-nasional",
+      "label": "Faktor Emisi GRK Sistem Ketenagalistrikan Nasional (ESDM)",
+      "value": 0.85,
+      "unit": "kg CO2/kWh",
+      "year": 2022,
+      "source": "Kementerian ESDM (Laporan Faktor Emisi GRK Sistem Ketenagalistrikan Tahun 2022)",
+      "sourceUrl": "https://gatrik.esdm.go.id/assets/uploads/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2022.pdf",
+      "status": "tervalidasi"
     }
   ]
 }
