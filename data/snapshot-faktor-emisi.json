@@ -20,7 +20,7 @@
       "unit": "kg CO2/kWh",
       "year": 2022,
       "source": "Kementerian ESDM (Laporan Faktor Emisi GRK Sistem Ketenagalistrikan Tahun 2022)",
-      "sourceUrl": "https://gatrik.esdm.go.id/assets/uploads/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2022.pdf",
+      "sourceUrl": "https://gatrik.esdm.go.id/gatrik/gatrik-api//storage/migrasi/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2019.pdf",
       "status": "tervalidasi"
     }
   ]
