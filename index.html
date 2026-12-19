@@ -1,23 +1,210 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Group 3 - Jejak Karbon Listrik Rumah (HITLAB 26.2)</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    .badge { display: inline-block; background: #e0f2fe; color: #075985; padding: 4px 10px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; }
-    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin-top: 20px; background: #f8fafc; }
-  </style>
+  <link rel="stylesheet" href="frontend/css/style.css" />
+  <link rel="stylesheet" href="frontend/css/components.css" />
+  <link rel="stylesheet" href="frontend/css/responsive.css" />
 </head>
 <body>
-  <span class="badge">HITLAB 26.2 • Web Development</span>
-  <h1>Group 3 — Jejak Karbon Listrik Rumah (Jalur A: Rumah Tangga)</h1>
-  <p>Aplikasi web untuk mencatat konsumsi kWh bulanan rumah tangga dan membandingkan skenario pengurangan konsumsi listrik (Target SDG 7.3 & 13.3).</p>
+  <a class="skip-link" href="#entry-section">Lewati ke form input</a>
 
-  <div class="card">
-    <h2>Hello World</h2>
-    <p>Halaman awal GitHub Pages untuk Final Project Group 3.</p>
-  </div>
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#hero-section">
+        <span aria-hidden="true">⚡</span>
+        <span>Jejak Karbon Listrik Rumah</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi halaman">
+        <a href="#entry-section">Catat</a>
+        <a href="#history-section">Riwayat</a>
+        <a href="#simulation-section">Simulasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- Hero & Edukasi SDG -->
+    <section id="hero-section" class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="eyebrow">Jalur A · Rumah Tangga · SDG 7.3 &amp; 13.3</p>
+        <h1 id="hero-title" class="hero__title">Hitung, bandingkan, dan kurangi jejak karbon listrik rumahmu!</h1>
+        <p class="hero__text">
+          Catat konsumsi kWh bulanan rumah tangga secara terstruktur, pantau estimasi emisi CO₂ menggunakan faktor konversi yang konsisten dan terdokumentasi, lalu bandingkan berbagai skenario penghematan secara simulatif tanpa mengubah maupun merusak catatan data asli.
+        </p>
+      </div>
+
+      <div class="hero__cards">
+        <article class="card card--info">
+          <p class="eyebrow">SDG 7.3 · Efisiensi Energi</p>
+          <p class="card__text">Mengetahui pemakaian listrik bulanan adalah langkah awal untuk mengelola dan menghemat konsumsi energi rumah tangga.</p>
+        </article>
+        <article class="card card--info">
+          <p class="eyebrow">SDG 13.3 · Edukasi Iklim</p>
+          <p class="card__text">Meningkatkan pemahaman tentang keterkaitan pemakaian listrik rumah tangga terhadap estimasi emisi karbon.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Area pencatatan: faktor emisi, form, ringkasan -->
+    <section id="entry-section" class="entry" aria-label="Area pencatatan">
+      <!-- 1. Faktor emisi -->
+      <div id="emission-factor-panel" class="card card--factor">
+        <div class="card__header">
+          <h2 class="card__title">1. Faktor emisi</h2>
+          <span id="factor-top-badge" class="badge">Mode Latihan</span>
+          <a
+            id="factor-source-document"
+            class="btn btn--ghost factor-document-link"
+            href="https://gatrik.esdm.go.id/gatrik/gatrik-api//storage/migrasi/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2019.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Lihat Sumber ESDM
+          </a>
+        </div>
+
+        <label for="emission-factor" class="label">Pilih faktor emisi</label>
+        <select id="emission-factor" class="control control--select control--emphasis">
+          <option value="synthetic-2026" selected>Faktor latihan (sintetis) (2026)</option>
+          <option value="esdm-2019-sumatera">Faktor emisi sistem ketenagalistrikan ESDM 2019 (Sumatera)</option>
+        </select>
+
+        <dl id="factor-detail-box" class="factor-detail" aria-live="polite">
+          <div><dt>Nilai</dt><dd id="factor-detail-value">–</dd></div>
+          <div><dt>Sumber</dt><dd id="factor-detail-source">–</dd></div>
+          <div><dt>Tahun / Versi</dt><dd id="factor-detail-year">–</dd></div>
+          <div><dt>Status</dt><dd id="factor-detail-status">–</dd></div>
+        </dl>
+
+        <p id="factor-state" class="state-text hidden" role="status"></p>
+
+        <p class="help">
+          Pilih faktor sesuai sumber yang ingin digunakan. Faktor sintetis hanya untuk latihan.
+          Faktor ESDM 2019 mengacu pada sistem ketenagalistrikan di Sumatera; nilai spesifiknya
+          perlu mengikuti sistem/grid yang ditetapkan pada data sumber.
+        </p>
+      </div>
+
+      <!-- 2. Form input bulanan -->
+      <form id="reading-form" class="card card--form" novalidate>
+        <h2 class="card__heading">Input / catat pemakaian bulanan</h2>
+
+        <fieldset class="field" aria-describedby="period-help period-error">
+          <legend class="label">Periode konsumsi listrik</legend>
+          <div class="field__row">
+            <div>
+              <label for="period-month" class="sr-only">Bulan</label>
+              <select id="period-month" class="control control--select">
+                <option value="">Pilih bulan</option>
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Maret</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Juni</option>
+                <option value="07">Juli</option>
+                <option value="08">Agustus</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+              </select>
+            </div>
+            <div>
+              <label for="period-year" class="sr-only">Tahun</label>
+              <select id="period-year" class="control control--select">
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+                <option value="2031">2031</option>
+                <option value="2032">2032</option>
+              </select>
+            </div>
+          </div>
+          <p id="period-help" class="help">
+            Format periode: <span id="period-format-preview" class="help__strong">belum dipilih</span> (contoh: Januari 2026).
+          </p>
+          <p id="period-error" class="error hidden" role="alert"></p>
+          <input id="reading-period" name="period" type="hidden" value="" />
+        </fieldset>
+
+        <div class="field">
+          <label for="reading-kwh" class="label">Konsumsi listrik (kWh)</label>
+          <input
+            id="reading-kwh"
+            name="kwh"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="Contoh: 300 atau 300,5"
+            class="control"
+            aria-describedby="kwh-help kwh-error"
+          />
+          <p id="kwh-help" class="help">Angka 0 atau lebih; desimal boleh memakai koma atau titik.</p>
+          <p id="kwh-error" class="error hidden" role="alert"></p>
+        </div>
+
+        <div class="preview" id="emission-preview" aria-live="polite">
+          Pratinjau estimasi emisi akan ditampilkan setelah logic perhitungan diintegrasikan.
+        </div>
+
+        <p id="form-error" class="error hidden" role="alert" aria-live="polite"></p>
+        <p id="form-status" class="status hidden" role="status" aria-live="polite"></p>
+
+        <button id="save-reading" type="button" class="btn btn--primary btn--block">Simpan catatan</button>
+      </form>
+
+      <!-- 3. Area ringkasan: placeholder pemberitahuan, bukan implementasi Frontend 1 -->
+      <section id="summary-section" class="summary-notice card card--placeholder" aria-labelledby="summary-notice-title">
+        <h2 id="summary-notice-title" class="card__heading">Ringkasan emisi dan konsumsi</h2>
+        <p class="state-text">
+          Bagian ringkasan akan dikembangkan dan dihubungkan dengan data catatan bulanan.
+        </p>
+        <p class="state-text">
+          Tampilan metrik seperti emisi bulan terakhir, total emisi, dan rata-rata.
+        </p>
+      </section>
+    </section>
+
+    <!-- 4. Riwayat (dikerjakan bersama Frontend 2) -->
+    <section id="history-section" class="card card--placeholder" aria-labelledby="history-title">
+      <div class="card__header card__header--wrap">
+        <h2 id="history-title" class="card__heading">Riwayat catatan bulanan</h2>
+        <span id="history-count-label" class="badge badge--pill">Jumlah catatan: 0 bulan</span>
+      </div>
+      <p id="history-empty-state" class="state-text">
+        Belum ada catatan. Mulai dengan memasukkan konsumsi listrik bulanan.
+      </p>
+    </section>
+
+    <!-- 5. Simulasi (dikerjakan Frontend 2) -->
+    <section id="simulation-section" class="card card--placeholder" aria-labelledby="simulation-title">
+      <h2 id="simulation-title" class="card__heading">Simulasi skenario penghematan</h2>
+      <p class="state-text">Area simulasi target pengurangan konsumsi listrik — diisi Frontend 2.</p>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Estimasi edukatif untuk SDG 7.3 &amp; 13.3 (Final Project Web Development — HITLAB 26.2, Jalur A: Rumah Tangga).</p>
+      <p>Faktor latihan 0,87 kg CO₂/kWh hanya contoh hitung sintetis dan bukan faktor resmi tervalidasi. Bukan inventarisasi emisi tersertifikasi, dan dampak nyata bagi masyarakat belum diklaim.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript UI kecil khusus tautan sumber faktor emisi; bukan logic perhitungan/API -->
+  <script src="frontend/js/factor-source-link.js" defer></script>
 </body>
 </html>
