@@ -1,23 +1,239 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth scroll-pt-4">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Group 3 - Jejak Karbon Listrik Rumah (HITLAB 26.2)</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    .badge { display: inline-block; background: #e0f2fe; color: #075985; padding: 4px 10px; border-radius: 99px; font-size: 0.85rem; font-weight: 600; }
-    .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin-top: 20px; background: #f8fafc; }
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              100: "#eef3fc",
+              200: "#dce7fa",
+              300: "#b9cefa",
+              500: "#6d94dd",
+              600: "#4a72be",
+              700: "#3b5fa3",
+              900: "#2b467a",
+            },
+            page: "#f5f8fe",
+            ink: { DEFAULT: "#1e293b", strong: "#0f172a", muted: "#475569" },
+            danger: { DEFAULT: "#be123c", bg: "#fff1f2" },
+            ok: "#15803d",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      :focus-visible { outline: 3px solid #4a72be; outline-offset: 2px; }
+      [hidden] { display: none !important; }
+    }
   </style>
 </head>
-<body>
-  <span class="badge">HITLAB 26.2 • Web Development</span>
-  <h1>Group 3 — Jejak Karbon Listrik Rumah (Jalur A: Rumah Tangga)</h1>
-  <p>Aplikasi web untuk mencatat konsumsi kWh bulanan rumah tangga dan membandingkan skenario pengurangan konsumsi listrik (Target SDG 7.3 & 13.3).</p>
+<body class="bg-page text-ink font-sans leading-normal">
+  <a class="absolute left-2 -top-12 z-50 rounded-lg bg-brand-700 px-3.5 py-2 text-white focus:top-2" href="#entry-section">Lewati ke form input</a>
 
-  <div class="card">
-    <h2>Hello World</h2>
-    <p>Halaman awal GitHub Pages untuk Final Project Group 3.</p>
-  </div>
+  <header id="site-header" class="border-b border-brand-200 bg-white/95">
+    <div class="mx-auto flex w-full max-w-[1152px] flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+      <a class="flex items-center gap-2 font-bold text-brand-700" href="#hero-section">
+        <span aria-hidden="true">⚡</span>
+        <span>Jejak Karbon Listrik Rumah</span>
+      </a>
+
+      <nav class="flex gap-4 text-sm font-semibold text-brand-700" aria-label="Navigasi halaman">
+        <a class="px-1 py-1.5 hover:underline" href="#entry-section">Catat</a>
+        <a class="px-1 py-1.5 hover:underline" href="#history-section">Riwayat</a>
+        <a class="px-1 py-1.5 hover:underline" href="#simulation-section">Simulasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto flex w-full max-w-[1152px] flex-col gap-14 px-4 py-10">
+    <!-- Hero & Edukasi SDG -->
+    <section id="hero-section" class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[7fr_5fr]" aria-labelledby="hero-title">
+      <div class="flex flex-col items-start gap-4">
+        <p class="text-xs font-bold uppercase tracking-[0.08em] text-brand-600">Jalur A · Rumah Tangga · SDG 7.3 &amp; 13.3</p>
+        <h1 id="hero-title" class="text-4xl font-extrabold leading-[1.15] tracking-tight text-ink-strong">Hitung, bandingkan, dan kurangi jejak karbon listrik rumahmu!</h1>
+        <p class="leading-[1.7] text-ink-muted">
+          Catat konsumsi kWh bulanan rumah tangga secara terstruktur, pantau estimasi emisi CO₂ menggunakan faktor konversi yang konsisten dan terdokumentasi, lalu bandingkan berbagai skenario penghematan secara simulatif tanpa mengubah maupun merusak catatan data asli.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <article class="rounded-xl border border-brand-200 bg-white p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-brand-600">SDG 7.3 · Efisiensi Energi</p>
+          <p class="mt-1.5 text-sm text-ink-muted">Mengetahui pemakaian listrik bulanan adalah langkah awal untuk mengelola dan menghemat konsumsi energi rumah tangga.</p>
+        </article>
+        <article class="rounded-xl border border-brand-200 bg-white p-5 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-[0.08em] text-brand-600">SDG 13.3 · Edukasi Iklim</p>
+          <p class="mt-1.5 text-sm text-ink-muted">Meningkatkan pemahaman tentang keterkaitan pemakaian listrik rumah tangga terhadap estimasi emisi karbon.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Area pencatatan: faktor emisi, form, ringkasan -->
+    <section id="entry-section" class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[4fr_5fr_3fr]" aria-label="Area pencatatan">
+      <!-- 1. Faktor emisi -->
+      <div id="emission-factor-panel" class="h-full min-w-0 rounded-2xl border border-brand-300 bg-white p-6 shadow-sm">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold uppercase tracking-[0.06em] text-brand-600">1. Faktor emisi</h2>
+          <span id="factor-top-badge" class="inline-block rounded-md bg-brand-100 px-2.5 py-1 text-xs font-semibold text-brand-700">Mode Latihan</span>
+          <a
+            id="factor-source-document"
+            class="inline-flex min-h-8 items-center justify-center rounded-[10px] border border-brand-300 bg-transparent px-3 py-1.5 text-xs font-semibold text-brand-700 transition-colors hover:bg-brand-100"
+            href="https://gatrik.esdm.go.id/gatrik/gatrik-api//storage/migrasi/download_index/files/96d7c-nilai-fe-grk-sistem-ketenagalistrikan-tahun-2019.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            hidden
+          >
+            Lihat Sumber ESDM
+          </a>
+        </div>
+
+        <label for="emission-factor" class="mb-1 block text-sm font-medium text-ink">Pilih faktor emisi</label>
+        <select id="emission-factor" class="min-h-11 w-full rounded-[10px] border-2 border-brand-500 bg-page px-3 py-[9px] text-[15px] font-semibold text-ink focus:border-brand-600 focus:outline-2 focus:outline-brand-600">
+          <option value="synthetic-2026" selected>Faktor latihan (sintetis) (2026)</option>
+          <option value="esdm-2019-sumatera">Faktor emisi sistem ketenagalistrikan ESDM 2019 (Sumatera)</option>
+        </select>
+
+        <dl id="factor-detail-box" class="mt-3.5 flex flex-col gap-1.5 rounded-xl border border-brand-200 bg-page p-4 text-[13px]" aria-live="polite">
+          <div class="flex flex-col"><dt class="text-xs font-bold text-ink-muted">Nilai</dt><dd id="factor-detail-value" class="text-ink [overflow-wrap:anywhere]">–</dd></div>
+          <div class="flex flex-col"><dt class="text-xs font-bold text-ink-muted">Sumber</dt><dd id="factor-detail-source" class="text-ink [overflow-wrap:anywhere]">–</dd></div>
+          <div class="flex flex-col"><dt class="text-xs font-bold text-ink-muted">Tahun / Versi</dt><dd id="factor-detail-year" class="text-ink [overflow-wrap:anywhere]">–</dd></div>
+          <div class="flex flex-col"><dt class="text-xs font-bold text-ink-muted">Status</dt><dd id="factor-detail-status" class="text-ink [overflow-wrap:anywhere]">–</dd></div>
+        </dl>
+
+        <p id="factor-state" class="hidden mt-2.5 text-[13px] text-ink-muted" role="status"></p>
+
+        <p class="mt-3.5 text-xs text-ink-muted">
+          Pilih faktor sesuai sumber yang ingin digunakan. Faktor sintetis hanya untuk latihan.
+          Faktor ESDM 2019 mengacu pada sistem ketenagalistrikan di Sumatera; nilai spesifiknya
+          perlu mengikuti sistem/grid yang ditetapkan pada data sumber.
+        </p>
+      </div>
+
+      <!-- 2. Form input bulanan -->
+      <form id="reading-form" class="flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-brand-200 bg-white p-6 shadow-sm" novalidate>
+        <h2 class="text-lg font-bold text-ink-strong">Input / catat pemakaian bulanan</h2>
+
+        <fieldset class="block min-w-0" aria-describedby="period-help period-error">
+          <legend class="mb-1 block text-sm font-medium text-ink">Periode konsumsi listrik</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="period-month" class="sr-only">Bulan</label>
+              <select id="period-month" class="min-h-11 w-full rounded-[10px] border border-slate-400 bg-white px-3 py-[9px] text-[15px] text-ink focus:border-brand-600 focus:outline-2 focus:outline-brand-600 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <option value="">Pilih bulan</option>
+                <option value="01">Januari</option>
+                <option value="02">Februari</option>
+                <option value="03">Maret</option>
+                <option value="04">April</option>
+                <option value="05">Mei</option>
+                <option value="06">Juni</option>
+                <option value="07">Juli</option>
+                <option value="08">Agustus</option>
+                <option value="09">September</option>
+                <option value="10">Oktober</option>
+                <option value="11">November</option>
+                <option value="12">Desember</option>
+              </select>
+            </div>
+            <div>
+              <label for="period-year" class="sr-only">Tahun</label>
+              <select id="period-year" class="min-h-11 w-full rounded-[10px] border border-slate-400 bg-white px-3 py-[9px] text-[15px] text-ink focus:border-brand-600 focus:outline-2 focus:outline-brand-600 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg">
+                <option value="2020">2020</option>
+                <option value="2021">2021</option>
+                <option value="2022">2022</option>
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+                <option value="2029">2029</option>
+                <option value="2030">2030</option>
+                <option value="2031">2031</option>
+                <option value="2032">2032</option>
+              </select>
+            </div>
+          </div>
+          <p id="period-help" class="mt-1.5 text-xs text-ink-muted">
+            Format periode: <span id="period-format-preview" class="font-semibold text-brand-700">belum dipilih</span> (contoh: Januari 2026).
+          </p>
+          <p id="period-error" class="hidden mt-1.5 text-[13px] font-semibold text-danger" role="alert"></p>
+          <input id="reading-period" name="period" type="hidden" value="" />
+        </fieldset>
+
+        <div class="block">
+          <label for="reading-kwh" class="mb-1 block text-sm font-medium text-ink">Konsumsi listrik (kWh)</label>
+          <input
+            id="reading-kwh"
+            name="kwh"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="Contoh: 300 atau 300,5"
+            class="min-h-11 w-full rounded-[10px] border border-slate-400 bg-white px-3 py-[9px] text-[15px] text-ink focus:border-brand-600 focus:outline-2 focus:outline-brand-600 aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-bg"
+            aria-describedby="kwh-help kwh-error"
+          />
+          <p id="kwh-help" class="mt-1.5 text-xs text-ink-muted">Angka 0 atau lebih; desimal boleh memakai koma atau titik.</p>
+          <p id="kwh-error" class="hidden mt-1.5 text-[13px] font-semibold text-danger" role="alert"></p>
+        </div>
+
+        <div class="rounded-[10px] border border-brand-200 bg-brand-100 px-4 py-2.5 text-sm text-brand-900 [overflow-wrap:anywhere]" id="emission-preview" aria-live="polite">
+          Pratinjau estimasi emisi akan ditampilkan setelah logic perhitungan diintegrasikan.
+        </div>
+
+        <p id="form-error" class="hidden mt-1.5 text-[13px] font-semibold text-danger" role="alert" aria-live="polite"></p>
+        <p id="form-status" class="hidden text-[13px] font-semibold text-ok" role="status" aria-live="polite"></p>
+
+        <button id="save-reading" type="button" class="inline-flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-[0.65]">Simpan catatan</button>
+      </form>
+
+      <!-- 3. Area ringkasan: placeholder pemberitahuan, bukan implementasi Frontend 1 -->
+      <section id="summary-section" class="flex h-full min-h-[220px] min-w-0 flex-col justify-center gap-3 self-stretch rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="summary-notice-title">
+        <h2 id="summary-notice-title" class="text-lg font-bold text-ink-strong">Ringkasan emisi dan konsumsi</h2>
+        <p class="text-[13px] text-ink-muted">
+          Bagian ringkasan akan dikembangkan dan dihubungkan dengan data catatan bulanan.
+        </p>
+        <p class="text-[13px] text-ink-muted">
+          Tampilan metrik seperti emisi bulan terakhir, total emisi, dan rata-rata.
+        </p>
+      </section>
+    </section>
+
+    <!-- 4. Riwayat (dikerjakan bersama Frontend 2) -->
+    <section id="history-section" class="flex flex-col gap-3 rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="history-title">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="history-title" class="text-lg font-bold text-ink-strong">Riwayat catatan bulanan</h2>
+        <span id="history-count-label" class="inline-block rounded-full border border-brand-300 bg-[#e8f0fd] px-3.5 py-[5px] text-xs font-semibold text-brand-700">Jumlah catatan: 0 bulan</span>
+      </div>
+      <p id="history-empty-state" class="text-[13px] text-ink-muted">
+        Belum ada catatan. Mulai dengan memasukkan konsumsi listrik bulanan.
+      </p>
+    </section>
+
+    <!-- 5. Simulasi (dikerjakan Frontend 2) -->
+    <section id="simulation-section" class="flex flex-col gap-3 rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="simulation-title">
+      <h2 id="simulation-title" class="text-lg font-bold text-ink-strong">Simulasi skenario penghematan</h2>
+      <p class="text-[13px] text-ink-muted">Area simulasi target pengurangan konsumsi listrik — diisi Frontend 2.</p>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="mt-6 bg-brand-700 py-6 text-xs leading-[1.7] text-white">
+    <div class="mx-auto flex w-full max-w-[1152px] flex-col gap-1 px-4">
+      <p>Estimasi edukatif untuk SDG 7.3 &amp; 13.3 (Final Project Web Development — HITLAB 26.2, Jalur A: Rumah Tangga).</p>
+      <p>Faktor latihan 0,87 kg CO₂/kWh hanya contoh hitung sintetis dan bukan faktor resmi tervalidasi. Bukan inventarisasi emisi tersertifikasi, dan dampak nyata bagi masyarakat belum diklaim.</p>
+    </div>
+  </footer>
+
+  <script src="frontend/js/factor-source-link.js" defer></script>
+  <script src="frontend/js/factor-detail.js" defer></script>
 </body>
 </html>
