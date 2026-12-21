@@ -5,7 +5,7 @@
   },
   "factors": [
     {
-      "id": "latihan-087",
+      "id": "synthetic-2026",
       "label": "Faktor latihan (sintetis)",
       "value": 0.87,
       "unit": "kg CO2/kWh",
@@ -14,7 +14,7 @@
       "status": "latihan"
     },
     {
-      "id": "esdm-2022-nasional",
+      "id": "esdm-2019-nasional",
       "label": "Faktor Emisi GRK Sistem Ketenagalistrikan Nasional (ESDM)",
       "value": 0.85,
       "unit": "kg CO2/kWh",
