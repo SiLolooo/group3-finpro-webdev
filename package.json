@@ -1,0 +1,29 @@
+{
+  "name": "group3-finpro-webdev",
+  "version": "1.0.0",
+  "description": "Final Project Web Development - HITLAB 26.2   **Studi Kasus:** Jalur A — Rumah Tangga (Pencatatan kWh bulanan & perbandingan skenario pengurangan konsumsi listrik)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SiLolooo/group3-finpro-webdev.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SiLolooo/group3-finpro-webdev/issues"
+  },
+  "homepage": "https://github.com/SiLolooo/group3-finpro-webdev#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

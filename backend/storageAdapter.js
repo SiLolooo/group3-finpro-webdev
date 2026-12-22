@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { randomUUID } = require('crypto');
+
 const isVercel = process.env.VERCEL === '1';
 const DATA_FILE = isVercel
   ? path.join('/tmp', 'database-finpro.json')
@@ -61,9 +63,9 @@ async function getAll(defaultData = []) {
 async function create(item) {
   const list = await getAll();
   const newItem = {
-    id: Date.now().toString(),
+    ...item,
+    id: randomUUID(),
     createdAt: new Date().toISOString(),
-    ...item
   };
   list.push(newItem);
   isCloudConfigured ? await writeCloud(list) : writeLocal(list);
@@ -71,17 +73,26 @@ async function create(item) {
 }
 
 async function update(id, updatedFields) {
-  const list = await getAll();
-  const index = list.findIndex((item) => item.id === id);
-  if (index === -1) return null;
+    const list = await getAll();
+    const index = list.findIndex((item) => item.id === id);
 
-  list[index] = {
-    ...list[index],
-    ...updatedFields,
-    updatedAt: new Date().toISOString()
-  };
-  isCloudConfigured ? await writeCloud(list) : writeLocal(list);
-  return list[index];
+    if (index === -1) return null;
+
+    const safeFields = { ...updatedFields };
+
+    delete safeFields.id;
+    delete safeFields.createdAt;
+    delete safeFields.updatedAt;
+
+    list[index] = {
+        ...list[index],
+        ...safeFields,
+        updatedAt: new Date().toISOString()
+    };
+
+    isCloudConfigured ? await writeCloud(list) : writeLocal(list);
+
+    return list[index];
 }
 
 async function remove(id) {
