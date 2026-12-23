@@ -89,33 +89,19 @@
         : "Isi konsumsi kWh untuk melihat estimasi emisi.";
   }
 
-  // ---------- Tabel riwayat ----------
+  // ---------- Riwayat, ringkasan, simulasi (tampilannya ada di riwayat.js) ----------
   function renderHistory() {
-    const f = getFactor();
-    const rows = [...readings]
-      .sort((a, b) => b.month.localeCompare(a.month))
-      .map((item) => {
-        const tr = document.createElement("tr");
-        tr.className = "border-t border-brand-200";
-        [
-          formatPeriod(item.month),
-          formatNumber(item.kwh),
-          f ? formatNumber(item.kwh * f.value) : "–",
-        ].forEach((text) => {
-          const td = document.createElement("td");
-          td.className = "px-3 py-2";
-          td.textContent = text;
-          tr.append(td);
-        });
-        return tr;
-      });
-
-    $("history-body").replaceChildren(...rows);
-    $("history-table-wrapper").hidden = rows.length === 0;
-    $("history-empty-state").hidden = rows.length > 0;
-    $("history-factor-note").textContent = f ? `Emisi dihitung dengan: ${f.label} (${f.year})` : "";
-    $("history-count-label").textContent = `Jumlah catatan: ${rows.length} bulan`;
+    document.dispatchEvent(new Event("data-berubah"));
   }
+
+  window.appData = {
+    api, parseKwh, formatNumber, formatPeriod, getFactor,
+    getReadings: () => readings,
+    setReadings: (list) => {
+      readings = list;
+      renderHistory();
+    },
+  };
 
   async function loadHistory() {
     try {
