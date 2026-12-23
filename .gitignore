@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Local runtime database
 backend/database-finpro.json
+
+# Vercel local configuration and cache
+.vercel/
