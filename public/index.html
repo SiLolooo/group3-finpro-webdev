@@ -194,20 +194,21 @@
         <button id="save-reading" type="submit" class="inline-flex min-h-11 w-full items-center justify-center rounded-[10px] bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-[0.65]">Simpan catatan</button>
       </form>
 
-      <!-- 3. Area ringkasan: placeholder pemberitahuan, bukan implementasi Frontend 1 -->
-      <section id="summary-section" class="flex h-full min-h-[220px] min-w-0 flex-col justify-center gap-3 self-stretch rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="summary-notice-title">
-        <h2 id="summary-notice-title" class="text-lg font-bold text-ink-strong">Ringkasan emisi dan konsumsi</h2>
-        <p class="text-[13px] text-ink-muted">
-          Bagian ringkasan akan dikembangkan dan dihubungkan dengan data catatan bulanan.
-        </p>
-        <p class="text-[13px] text-ink-muted">
-          Tampilan metrik seperti emisi bulan terakhir, total emisi, dan rata-rata.
-        </p>
+      <!-- 3. Ringkasan (Frontend 2) -->
+      <section id="summary-section" class="flex h-full min-h-[220px] min-w-0 flex-col gap-3 self-stretch rounded-2xl border border-brand-200 bg-white p-6 shadow-sm" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="text-lg font-bold text-ink-strong">Ringkasan emisi</h2>
+        <p id="summary-empty" class="text-[13px] text-ink-muted">Ringkasan muncul setelah ada catatan.</p>
+        <dl id="summary-list" class="flex flex-col gap-3" aria-live="polite" hidden>
+          <div><dt id="summary-latest-label" class="text-xs font-bold text-ink-muted">Emisi bulan terakhir</dt><dd id="summary-latest" class="text-lg font-bold text-ink-strong [overflow-wrap:anywhere]"></dd></div>
+          <div><dt class="text-xs font-bold text-ink-muted">Total emisi</dt><dd id="summary-total" class="text-lg font-bold text-ink-strong [overflow-wrap:anywhere]"></dd></div>
+          <div><dt class="text-xs font-bold text-ink-muted">Rata-rata per bulan</dt><dd id="summary-average" class="text-lg font-bold text-ink-strong [overflow-wrap:anywhere]"></dd></div>
+          <div><dt class="text-xs font-bold text-ink-muted">Total konsumsi</dt><dd id="summary-kwh" class="text-lg font-bold text-ink-strong [overflow-wrap:anywhere]"></dd></div>
+        </dl>
       </section>
     </section>
 
-    <!-- 4. Riwayat (dikerjakan bersama Frontend 2) -->
-    <section id="history-section" class="flex flex-col gap-3 rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="history-title">
+    <!-- 4. Riwayat (Frontend 2) -->
+    <section id="history-section" class="flex flex-col gap-3 rounded-2xl border border-brand-200 bg-white p-6 shadow-sm" aria-labelledby="history-title">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="history-title" class="text-lg font-bold text-ink-strong">Riwayat catatan bulanan</h2>
         <span id="history-count-label" class="inline-block rounded-full border border-brand-300 bg-[#e8f0fd] px-3.5 py-[5px] text-xs font-semibold text-brand-700">Jumlah catatan: 0 bulan</span>
@@ -218,18 +219,66 @@
       <div id="history-table-wrapper" class="overflow-x-auto" hidden>
         <table class="w-full text-left text-sm">
           <thead class="bg-brand-100 text-brand-900">
-            <tr><th class="px-3 py-2">Periode</th><th class="px-3 py-2">Konsumsi (kWh)</th><th class="px-3 py-2">Estimasi emisi (kg CO₂)</th></tr>
+            <tr><th class="px-3 py-2">Periode</th><th class="px-3 py-2">Konsumsi (kWh)</th><th class="px-3 py-2">Estimasi emisi (kg CO₂)</th><th class="px-3 py-2">Aksi</th></tr>
           </thead>
           <tbody id="history-body"></tbody>
         </table>
       </div>
+      <p id="history-message" role="status"></p>
       <p id="history-factor-note" class="text-xs text-ink-muted"></p>
     </section>
 
-    <!-- 5. Simulasi (dikerjakan Frontend 2) -->
-    <section id="simulation-section" class="flex flex-col gap-3 rounded-2xl border border-dashed border-brand-300 bg-white p-6 shadow-sm" aria-labelledby="simulation-title">
+    <!-- 5. Simulasi (Frontend 2) -->
+    <section id="simulation-section" class="flex flex-col gap-3 rounded-2xl border border-brand-200 bg-white p-6 shadow-sm" aria-labelledby="simulation-title">
       <h2 id="simulation-title" class="text-lg font-bold text-ink-strong">Simulasi skenario penghematan</h2>
-      <p class="text-[13px] text-ink-muted">Area simulasi target pengurangan konsumsi listrik — diisi Frontend 2.</p>
+      <p class="text-[13px] text-ink-muted">Simulasi ini hanya perkiraan. Catatan asli tidak diubah.</p>
+      <p id="simulation-empty" class="text-[13px] text-ink-muted">Tambahkan catatan dulu untuk memakai simulasi.</p>
+
+      <div id="simulation-content" class="flex flex-col gap-4" hidden>
+        <div class="flex flex-wrap items-end gap-3">
+          <div>
+            <label for="simulation-period" class="mb-1 block text-sm font-medium">Data yang disimulasikan</label>
+            <select id="simulation-period" class="min-h-11 rounded-[10px] border border-slate-400 bg-white px-3"></select>
+          </div>
+          <div>
+            <label for="simulation-percent" class="mb-1 block text-sm font-medium">Target hemat (%)</label>
+            <input id="simulation-percent" type="text" inputmode="decimal" value="20" class="min-h-11 w-28 rounded-[10px] border border-slate-400 px-3" />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-preset="10" class="min-h-11 rounded-[10px] border border-brand-300 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-100">10%</button>
+            <button type="button" data-preset="20" class="min-h-11 rounded-[10px] border border-brand-300 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-100">20%</button>
+            <button type="button" data-preset="30" class="min-h-11 rounded-[10px] border border-brand-300 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-100">30%</button>
+          </div>
+        </div>
+        <p id="simulation-error" class="text-[13px] font-semibold text-danger" role="alert"></p>
+
+        <div id="simulation-result" class="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-live="polite">
+          <div class="rounded-xl border border-brand-200 bg-page p-4">
+            <p class="text-xs font-bold text-ink-muted">Sebelum hemat</p>
+            <p id="simulation-before" class="text-xl font-bold text-ink-strong"></p>
+            <p id="simulation-before-kwh" class="text-[13px] text-ink-muted"></p>
+          </div>
+          <div class="rounded-xl border border-brand-200 bg-page p-4">
+            <p class="text-xs font-bold text-ink-muted">Sesudah hemat</p>
+            <p id="simulation-after" class="text-xl font-bold text-ink-strong"></p>
+            <p id="simulation-after-kwh" class="text-[13px] text-ink-muted"></p>
+          </div>
+          <div class="rounded-xl border border-brand-200 bg-page p-4">
+            <p class="text-xs font-bold text-ink-muted">Penghematan</p>
+            <p id="simulation-saved" class="text-xl font-bold text-ink-strong"></p>
+            <p id="simulation-saved-kwh" class="text-[13px] text-ink-muted"></p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-brand-100 text-brand-900">
+              <tr><th class="px-3 py-2">Skenario</th><th class="px-3 py-2">kWh</th><th class="px-3 py-2">Emisi (kg CO₂)</th><th class="px-3 py-2">Berkurang (kg CO₂)</th></tr>
+            </thead>
+            <tbody id="simulation-compare"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -241,5 +290,6 @@
   </footer>
 
   <script src="frontend/js/app.js" defer></script>
+  <script src="frontend/js/riwayat.js" defer></script>
 </body>
 </html>
