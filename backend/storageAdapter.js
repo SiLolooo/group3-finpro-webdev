@@ -40,7 +40,32 @@ async function readCloud(defaultData = []) {
     await writeCloud(defaultData);
     return [...defaultData];
   }
-  return JSON.parse(data.result);
+  
+  let result = data.result;
+
+  if (typeof result === 'string') {
+    try {
+      result = JSON.parse(result);
+    } catch (err) {
+      console.error('Gagal parse data cloud storage:', err);
+      throw new Error('Format data cloud storage tidak valid');
+    }
+  }
+
+  if (typeof result === 'string') {
+    try {
+      result = JSON.parse(result);
+    } catch (err) {
+      console.error('Gagal parse data cloud storage:', err);
+      throw new Error('Format data cloud storage tidak valid');
+    }
+  }
+
+  if (!Array.isArray(result)) {
+    throw new Error('Data cloud storage bukan array');
+  }
+
+  return result;
 }
 
 async function writeCloud(list) {
@@ -50,7 +75,7 @@ async function writeCloud(list) {
       Authorization: `Bearer ${UPSTASH_TOKEN}`,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify(JSON.stringify(list))
+    body: JSON.stringify(list)
   });
   if (!res.ok) throw new Error(`Gagal simpan ke cloud storage (HTTP ${res.status})`);
 }
